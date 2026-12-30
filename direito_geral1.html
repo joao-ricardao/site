@@ -1,321 +1,261 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jogo de Termos</title>
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f6f9;
-            color: #333;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 20px;
-        }
-        .container {
-            background: #ffffff;
-            border-radius: 12px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-            max-width: 550px;
-            width: 100%;
-            padding: 30px;
-            text-align: center;
-        }
-        h1 {
-            margin-top: 0;
-            color: #1a252f;
-            font-size: 1.6rem;
-        }
-        p.subtitle {
-            color: #6c757d;
-            font-size: 0.95rem;
-            margin-bottom: 20px;
-        }
-        #question {
-            font-weight: 600;
-            font-size: 1.1rem;
-            background-color: #f8f9fa;
-            padding: 15px;
-            border-radius: 8px;
-            border-left: 4px solid #007bff;
-            min-height: 60px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 20px;
-        }
-        .input-group {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-        input[type="text"] {
-            flex: 1;
-            padding: 12px 15px;
-            font-size: 1rem;
-            border: 2px solid #e2e8f0;
-            border-radius: 8px;
-            outline: none;
-            transition: border-color 0.2s;
-        }
-        input[type="text"]:focus {
-            border-color: #007bff;
-        }
-        button {
-            padding: 12px 20px;
-            font-size: 1rem;
-            font-weight: 600;
-            background-color: #007bff;
-            color: white;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: background-color 0.2s, transform 0.1s;
-        }
-        button:hover {
-            background-color: #0056b3;
-        }
-        button:active {
-            transform: scale(0.98);
-        }
-        #result-container {
-            display: none;
-            margin-bottom: 20px;
-            padding: 15px;
-            border-radius: 8px;
-            position: relative;
-            overflow: hidden;
-            text-align: left;
-        }
-        #result-container.correct {
-            background-color: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-        }
-        #result-container.incorrect {
-            background-color: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-        }
-        #result-text {
-            font-weight: 600;
-            font-size: 0.95rem;
-        }
-        .timer-bar {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            height: 4px;
-            width: 100%;
-        }
-        .correct .timer-bar { background-color: #28a745; }
-        .incorrect .timer-bar { background-color: #dc3545; }
-
-        @keyframes shrinkTimer {
-            from { width: 100%; }
-            to { width: 0%; }
-        }
-
-        #score {
-            font-size: 0.9rem;
-            color: #495057;
-            font-weight: bold;
-            background: #e9ecef;
-            padding: 10px;
-            border-radius: 6px;
-        }
-        #gameOver {
-            display: none;
-        }
-        #gameOver h2 {
-            color: #2d3748;
-            margin-bottom: 10px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogo de Termos</title>
+<style>
+:root{--blue:#2457a6;--blue2:#eaf1ff;--green:#167447;--greenbg:#e9f7ef;--red:#b42318;--redbg:#fff0ee;--ink:#202938;--muted:#667085;--line:#e4e7ec}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f3f5f9;color:var(--ink);margin:0;min-height:100vh;padding:24px;display:flex;align-items:center;justify-content:center}
+.container{background:#fff;width:min(760px,100%);padding:clamp(20px,4vw,36px);border-radius:18px;box-shadow:0 12px 36px #1d293915}
+h1{margin:0 0 8px;text-align:center;font-size:1.8rem}
+.subtitle{text-align:center;color:var(--muted);margin:0 0 24px}
+#question{background:#f7f9fc;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:22px;min-height:110px;display:grid;place-items:center;text-align:center;font-size:1.13rem;font-weight:650;line-height:1.5;margin-bottom:18px}
+.input-group{display:flex;gap:10px}
+input{flex:1;min-width:0;padding:14px;border:1px solid #cfd5df;border-radius:9px;font-size:1rem}
+button{border:0;border-radius:9px;padding:13px 19px;font-size:1rem;font-weight:650;cursor:pointer;background:var(--blue);color:#fff}
+button:disabled{opacity:.55;cursor:not-allowed}
+#result-container{display:none;margin-top:16px;padding:14px;border-radius:10px;text-align:left}
+#result-text{font-weight:600}
+#score{margin-top:22px;text-align:center;color:#475467;font-weight:650;background:#f7f8fa;padding:12px;border-radius:9px}
+#gameOver{display:none}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.metric{background:#f7f8fa;border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
+.metric strong{display:block;font-size:1.5rem}
+.metric span{font-size:.88rem;color:var(--muted)}
+.review-title{margin:28px 0 12px}
+.review-card{border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;text-align:left}
+.review-card.wrong{border-left:5px solid var(--red);background:#fffafa}
+.review-card.correct{border-left:5px solid var(--green)}
+.status{font-size:.8rem;font-weight:750;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.wrong .status{color:var(--red)}.correct .status{color:var(--green)}
+.review-card p{margin:7px 0;line-height:1.45}
+.answer-label{color:var(--muted);font-size:.9rem}
+.final-actions{display:flex;justify-content:center;margin-top:24px}
+@media(max-width:520px){body{padding:12px}.input-group{flex-direction:column}.summary{grid-template-columns:1fr 1fr}.container{padding:20px}}
+</style>
 </head>
 <body>
-    <div class="container">
-        <h1>Termos</h1>
-        
-        <div id="gameContent">
-            <p class="subtitle">Digite o termo referente à definição apresentada:</p>
-            
-            <div id="question"></div>
+<main class="container">
+  <h1>Jogo de Termos</h1>
+  <p class="subtitle">Leia a definição e digite o termo jurídico correspondente.</p>
 
-            <div class="input-group">
-                <input type="text" id="answer" placeholder="Digite sua resposta aqui" onkeypress="handleKeyPress(event)">
-                <button id="btnVerify" onclick="checkAnswer()">Verificar</button>
-            </div>
-
-            <div id="result-container">
-                <div id="result-text"></div>
-                <div id="timerBar" class="timer-bar"></div>
-            </div>
-
-            <div id="score">Acertos: 0 | Erros: 0 | Questão: 1/15</div>
-        </div>
-
-        <div id="gameOver">
-            <h2>Fim do Jogo!</h2>
-            <p id="finalScore"></p>
-            <button onclick="restartGame()">Jogar Novamente</button>
-        </div>
+  <section id="gameContent">
+    <div id="question" aria-live="polite"></div>
+    <div class="input-group">
+      <input type="text" id="answer" placeholder="Digite sua resposta..." autocomplete="off" aria-label="Sua resposta">
+      <button id="btnVerify" type="button">Verificar</button>
     </div>
+    <div id="result-container" role="status"><div id="result-text"></div></div>
+    <div id="score">Acertos: 0 | Erros: 0 | Questão: 0/15</div>
+  </section>
 
-    <script>
-        const terms = {
+  <section id="gameOver">
+    <h2>Fim do jogo!</h2>
+    <p id="finalMessage"></p>
+    <div class="summary">
+      <div class="metric"><strong id="finalCorrect">0</strong><span>Acertos</span></div>
+      <div class="metric"><strong id="finalWrong">0</strong><span>Erros</span></div>
+      <div class="metric"><strong id="finalPercent">0%</strong><span>Aproveitamento</span></div>
+    </div>
+    <h3 class="review-title">Revisão das respostas</h3>
+    <p class="subtitle" style="text-align:left;margin-bottom:12px">As questões erradas aparecem primeiro, para facilitar a revisão dos pontos que precisam de mais atenção.</p>
+    <div id="reviewList"></div>
+    <div class="final-actions"><button id="restartButton" type="button">Jogar novamente</button></div>
+  </section>
+</main>
 
-"transferência de um bem ou direito de uma pessoa para outra": "alienação",
-"tomar uma providência por iniciativa própria": "agir de ofício",
-"perda da oportunidade de praticar um ato processual": "preclusão",
-"existe outro processo sobre a mesma questão": "litispendência",
-"decisão provisória e urgente": "liminar",
-"não apresentar defesa no prazo": "revelia",
-"ato que chama o réu para participar do processo": "citação",
-"ato que comunica um ato processual": "intimação",
-"decisão de um juiz": "sentença",
-"decisão de um tribunal": "acórdão",
-"perda da possibilidade de exigir um direito pelo decurso do tempo": "prescrição",
-"perda do direito pelo decurso do prazo legal": "decadência",
-"situação que impede o juiz de atuar no processo": "impedimento",
-"situação que pode comprometer a imparcialidade do juiz": "suspeição",
-"quem cobra judicialmente uma obrigação": "exequente",
-"quem é cobrado judicialmente de uma obrigação": "executado",
-"garantia constitucional para proteger a liberdade de locomoção contra ilegalidade ou abuso de poder": "habeas corpus",
-"ação para proteger direito líquido e certo, não amparado por habeas corpus ou habeas data, contra ilegalidade de autoridade": "mandado de segurança",
-"conjunto de decisões e interpretações dos tribunais sobre uma mesma questão jurídica": "jurisprudência",
-"encargo que a parte tem de provar os fatos alegados para vencer a causa": "ônus da prova",
-"satisfação antecipada do direito pleiteado antes do julgamento definitivo da causa": "tutela antecipada",
-"recurso cabível contra decisões interlocutórias proferidas pelo juiz de primeira instância": "agravo de instrumento",
-"recurso cabível contra a sentença proferida pelo juiz de primeira instância": "apelação",
-"autoridade que reveste a decisão judicial de que já não cabem mais recursos": "coisa julgada",
-"garantia constitucional para assegurar o acesso a informações da própria pessoa em registros ou bancos de dados governamentais": "habeas data",
-"função e poder atribuídos ao Estado para aplicar o direito aos casos concretos e solucionar conflitos": "jurisdição",
-"É a pessoa, empresa ou órgão que faz um pedido à Justiça ou a uma autoridade, dando início à ação ou solicitando algo específico": "requerente",
-"É a parte contra quem o pedido foi feito. É quem precisa responder à solicitação ou se defender na Justiça, também conhecido como réu": "requerido",
-"Instrumento que tem por finalidade proteger imediatamente a vítima, como por exemplo: proibição de contato, afastamento do lar, proibição de aproximação, suspensão do porte de arma": "medida protetiva de urgência",
-"Empréstimo gratuito de um bem não fungível": "comodato",
-"Destinação jurídica de determinados bens ou direitos para uma finalidade específica, fazendo com que eles fiquem vinculados a essa finalidade.": "afetação",
+<script>
+const terms = {
+  "transferência de um bem ou direito de uma pessoa para outra": "alienação",
+  "tomar uma providência por iniciativa própria": "agir de ofício",
+  "perda da oportunidade de praticar um ato processual": "preclusão",
+  "existe outro processo sobre a mesma questão": "litispendência",
+  "decisão provisória e urgente": "liminar",
+  "não apresentar defesa no prazo": "revelia",
+  "ato que chama o réu para participar do processo": "citação",
+  "ato que comunica um ato processual": "intimação",
+  "decisão de um juiz": "sentença",
+  "decisão de um tribunal": "acórdão",
+  "perda da possibilidade de exigir um direito pelo decurso do tempo": "prescrição",
+  "perda do direito pelo decurso do prazo legal": "decadência",
+  "situação que impede o juiz de atuar no processo": "impedimento",
+  "situação que pode comprometer a imparcialidade do juiz": "suspeição",
+  "quem cobra judicialmente uma obrigação": "exequente",
+  "quem é cobrado judicialmente de uma obrigação": "executado",
+  "garantia constitucional para proteger a liberdade de locomoção contra ilegalidade ou abuso de poder": "habeas corpus",
+  "ação para proteger direito líquido e certo, não amparado por habeas corpus ou habeas data, contra ilegalidade de autoridade": "mandado de segurança",
+  "conjunto de decisões e interpretações dos tribunais sobre uma mesma questão jurídica": "jurisprudência",
+  "encargo que a parte tem de provar os fatos alegados para vencer a causa": "ônus da prova",
+  "satisfação antecipada do direito pleiteado antes do julgamento definitivo da causa": "tutela antecipada",
+  "recurso cabível contra decisões interlocutórias proferidas pelo juiz de primeira instância": "agravo de instrumento",
+  "recurso cabível contra a sentença proferida pelo juiz de primeira instância": "apelação",
+  "autoridade que reveste a decisão judicial de que já não cabem mais recursos": "coisa julgada",
+  "garantia constitucional para assegurar o acesso a informações da própria pessoa em registros ou bancos de dados governamentais": "habeas data",
+  "função e poder atribuídos ao Estado para aplicar o direito aos casos concretos e solucionar conflitos": "jurisdição",
+  "É a pessoa, empresa ou órgão que faz um pedido à Justiça ou a uma autoridade, dando início à ação ou solicitando algo específico": "requerente",
+  "É a parte contra quem o pedido foi feito. É quem precisa responder à solicitação ou se defender na Justiça, também conhecido como réu": "requerido",
+  "Instrumento que tem por finalidade proteger imediatamente a vítima, como por exemplo: proibição de contato, afastamento do lar, proibição de aproximação, suspensão do porte de arma": "medida protetiva de urgência",
+  "Empréstimo gratuito de um bem não fungível": "comodato",
+  "Destinação jurídica de determinados bens ou direitos para uma finalidade específica, fazendo com que eles fiquem vinculados a essa finalidade.": "afetação"
+};
+const TOTAL_QUESTIONS = 15;
+const FEEDBACK_TIME = 5000;
+let currentTerm = null;
+let correctAnswers = 0;
+let wrongAnswers = 0;
+let questionCount = 0;
+let usedTerms = [];
+let history = [];
+let transitionTimer = null;
+let answered = false;
 
+const $ = id => document.getElementById(id);
 
-        };
+function normalize(value) {
+  return value.trim().toLocaleLowerCase("pt-BR")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[.,;:!?]/g, "").replace(/\s+/g, " ");
+}
 
-        const TOTAL_QUESTIONS = 15;
-        let currentTerm;
-        let correctAnswers = 0;
-        let wrongAnswers = 0;
-        let questionCount = 0;
-        let usedTerms = [];
-        let timerTimeout;
+function newQuestion() {
+  if (questionCount >= TOTAL_QUESTIONS) return endGame();
+  const available = Object.keys(terms).filter(term => !usedTerms.includes(term));
+  if (!available.length) return endGame();
 
-        function newQuestion() {
-            if (questionCount >= TOTAL_QUESTIONS) {
-                endGame();
-                return;
-            }
+  currentTerm = available[Math.floor(Math.random() * available.length)];
+  usedTerms.push(currentTerm);
+  questionCount++;
+  answered = false;
 
-            const availableTerms = Object.keys(terms).filter(term => !usedTerms.includes(term));
-            
-            if (availableTerms.length === 0) {
-                endGame();
-                return;
-            }
+  $("question").textContent = currentTerm;
+  $("answer").value = "";
+  $("answer").disabled = false;
+  $("btnVerify").disabled = false;
+  $("result-container").style.display = "none";
+  $("score").textContent = `Acertos: ${correctAnswers} | Erros: ${wrongAnswers} | Questão: ${questionCount}/${TOTAL_QUESTIONS}`;
+  $("answer").focus();
+}
 
-            currentTerm = availableTerms[Math.floor(Math.random() * availableTerms.length)];
-            usedTerms.push(currentTerm);
-            
-            document.getElementById('question').textContent = currentTerm;
-            document.getElementById('answer').value = '';
-            document.getElementById('answer').disabled = false;
-            document.getElementById('btnVerify').disabled = false;
-            document.getElementById('result-container').style.display = 'none';
-            document.getElementById('answer').focus();
-            
-            questionCount++;
-            updateScore();
-        }
+function checkAnswer() {
+  if (answered) return;
+  const userAnswer = $("answer").value.trim();
+  if (!userAnswer) {
+    $("answer").focus();
+    $("result-container").style.display = "block";
+    $("result-container").style.background = "#fff8e6";
+    $("result-text").textContent = "Digite uma resposta antes de verificar.";
+    return;
+  }
 
-        function checkAnswer() {
-            const userAnswer = document.getElementById('answer').value.trim().toLowerCase();
-            const correctAnswer = terms[currentTerm].toLowerCase();
+  answered = true;
+  const correctAnswer = terms[currentTerm];
+  const isCorrect = normalize(userAnswer) === normalize(correctAnswer);
 
-            const resultContainer = document.getElementById('result-container');
-            const resultText = document.getElementById('result-text');
-            const timerBar = document.getElementById('timerBar');
+  history.push({
+    number: questionCount,
+    question: currentTerm,
+    userAnswer,
+    correctAnswer,
+    isCorrect
+  });
 
-            document.getElementById('answer').disabled = true;
-            document.getElementById('btnVerify').disabled = true;
+  if (isCorrect) {
+    correctAnswers++;
+    $("result-container").style.background = "var(--greenbg)";
+    $("result-text").textContent = "✓ Correto!";
+  } else {
+    wrongAnswers++;
+    $("result-container").style.background = "var(--redbg)";
+    $("result-text").textContent = `✗ Não foi dessa vez. Resposta correta: ${correctAnswer}`;
+  }
 
-            let displayTime;
+  $("result-container").style.display = "block";
+  $("answer").disabled = true;
+  $("btnVerify").disabled = true;
+  $("score").textContent = `Acertos: ${correctAnswers} | Erros: ${wrongAnswers} | Questão: ${questionCount}/${TOTAL_QUESTIONS}`;
+  clearTimeout(transitionTimer);
+  transitionTimer = setTimeout(newQuestion, FEEDBACK_TIME);
+}
 
-            if (userAnswer === correctAnswer) {
-                resultText.textContent = 'Correto! Parabéns!';
-                resultContainer.className = 'correct';
-                correctAnswers++;
-                displayTime = 5000;
-            } else {
-                resultText.textContent = `Incorreto. A resposta correta é: ${terms[currentTerm]}`;
-                resultContainer.className = 'incorrect';
-                wrongAnswers++;
-                displayTime = 15000;
-            }
+function endGame() {
+  clearTimeout(transitionTimer);
+  $("gameContent").style.display = "none";
+  $("gameOver").style.display = "block";
 
-            resultContainer.style.display = 'block';
+  const percentage = (correctAnswers / history.length * 100) || 0;
+  $("finalCorrect").textContent = correctAnswers;
+  $("finalWrong").textContent = wrongAnswers;
+  $("finalPercent").textContent = `${percentage.toFixed(1)}%`;
+  $("finalMessage").textContent = percentage >= 80
+    ? "Ótimo resultado! Confira a revisão para consolidar o aprendizado."
+    : "Revise principalmente as questões que você errou e tente novamente.";
 
-            timerBar.style.animation = 'none';
-            timerBar.offsetHeight; 
-            timerBar.style.animation = `shrinkTimer ${displayTime}ms linear forwards`;
+  renderReview();
+}
 
-            updateScore();
+function renderReview() {
+  const list = $("reviewList");
+  list.replaceChildren();
 
-            clearTimeout(timerTimeout);
-            timerTimeout = setTimeout(newQuestion, displayTime);
-        }
+  // Primeiro os erros; dentro de cada grupo, mantém a ordem em que apareceram.
+  const ordered = [
+    ...history.filter(item => !item.isCorrect),
+    ...history.filter(item => item.isCorrect)
+  ];
 
-        function handleKeyPress(event) {
-            if (event.key === 'Enter' && !document.getElementById('btnVerify').disabled) {
-                checkAnswer();
-            }
-        }
+  ordered.forEach(item => {
+    const card = document.createElement("article");
+    card.className = `review-card ${item.isCorrect ? "correct" : "wrong"}`;
 
-        function updateScore() {
-            document.getElementById('score').textContent = `Acertos: ${correctAnswers} | Erros: ${wrongAnswers} | Questão: ${questionCount}/${TOTAL_QUESTIONS}`;
-        }
+    const status = document.createElement("div");
+    status.className = "status";
+    status.textContent = item.isCorrect ? "✓ Resposta correta" : "✗ Resposta incorreta";
 
-        function endGame() {
-            document.getElementById('gameContent').style.display = 'none';
-            document.getElementById('gameOver').style.display = 'block';
-            
-            const percentage = ((correctAnswers / TOTAL_QUESTIONS) * 100).toFixed(1);
+    const number = document.createElement("p");
+    number.innerHTML = `<strong>Questão ${item.number}</strong>`;
 
-            document.getElementById('finalScore').innerHTML = `
-                <strong>Resumo do Desempenho:</strong><br><br>
-                Acertos: <span style="color: green;">${correctAnswers}/${TOTAL_QUESTIONS}</span><br>
-                Erros: <span style="color: red;">${wrongAnswers}</span><br>
-                Aproveitamento: <strong>${percentage}%</strong>
-            `;
-        }
+    const question = document.createElement("p");
+    question.textContent = item.question;
 
-        function restartGame() {
-            correctAnswers = 0;
-            wrongAnswers = 0;
-            questionCount = 0;
-            usedTerms = [];
-            
-            document.getElementById('gameContent').style.display = 'block';
-            document.getElementById('gameOver').style.display = 'none';
-            
-            newQuestion();
-        }
+    const user = document.createElement("p");
+    const userLabel = document.createElement("span");
+    userLabel.className = "answer-label";
+    userLabel.textContent = "Sua resposta: ";
+    user.append(userLabel, document.createTextNode(item.userAnswer));
 
-        newQuestion();
-    </script>
+    const correct = document.createElement("p");
+    const correctLabel = document.createElement("span");
+    correctLabel.className = "answer-label";
+    correctLabel.textContent = "Resposta correta: ";
+    correct.append(correctLabel, document.createTextNode(item.correctAnswer));
+
+    card.append(status, number, question, user, correct);
+    list.append(card);
+  });
+}
+
+function restartGame() {
+  clearTimeout(transitionTimer);
+  correctAnswers = 0;
+  wrongAnswers = 0;
+  questionCount = 0;
+  usedTerms = [];
+  history = [];
+  currentTerm = null;
+  $("gameContent").style.display = "block";
+  $("gameOver").style.display = "none";
+  newQuestion();
+}
+
+$("btnVerify").addEventListener("click", checkAnswer);
+$("answer").addEventListener("keydown", event => {
+  if (event.key === "Enter") checkAnswer();
+});
+$("restartButton").addEventListener("click", restartGame);
+
+newQuestion();
+</script>
 </body>
 </html>
